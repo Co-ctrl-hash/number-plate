@@ -1,24 +1,16 @@
-﻿from flask import Flask
-from flask_cors import CORS
-from src.config import Config
-from src.database import connect_db
+"""
+Number Plate Detection - Core ML Module
+"""
 
-def create_app():
-    """Application factory - API only, no static files"""
-    app = Flask(__name__)
+from src.detector import PlateDetector
+from src.ocr import OCRReader
+from src.utils import preprocess_image, enhance_image, draw_bounding_box, crop_plate
 
-    # Load configuration
-    app.config.from_object(Config)
-    Config.init_app()
-
-    # Enable CORS
-    CORS(app)
-
-    # Connect to MongoDB
-    connect_db()
-
-    # Register API routes
-    from src.routes import api_bp
-    app.register_blueprint(api_bp, url_prefix='/api')
-
-    return app
+__all__ = [
+    'PlateDetector',
+    'OCRReader',
+    'preprocess_image',
+    'enhance_image',
+    'draw_bounding_box',
+    'crop_plate'
+]

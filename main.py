@@ -1,4 +1,4 @@
-"""
+﻿"""
 Number Plate Detection System - Main Entry Point
 Flask API backend for real-time license plate detection using YOLO and EasyOCR
 """
@@ -7,7 +7,7 @@ import os
 os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
 from dotenv import load_dotenv
-from src import create_app
+from src.api import create_app
 
 # Load environment variables
 load_dotenv()
