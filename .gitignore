@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+uploads/*
+!uploads/.gitkeep
+models/*.pt
+!models/.gitkeep
+logs/
+.DS_Store
+*.log
+temp_*.jpg
