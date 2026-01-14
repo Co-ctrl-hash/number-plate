@@ -1,7 +1,7 @@
 ﻿from flask import Flask
 from flask_cors import CORS
-from backend.config import Config
-from backend.app.database import connect_db
+from src.config import Config
+from src.database import connect_db
 
 def create_app():
     """Application factory - API only, no static files"""
@@ -18,7 +18,7 @@ def create_app():
     connect_db()
 
     # Register API routes
-    from backend.app.routes import api_bp
+    from src.routes import api_bp
     app.register_blueprint(api_bp, url_prefix='/api')
 
     return app

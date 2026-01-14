@@ -1,10 +1,10 @@
-from flask import Blueprint, jsonify, current_app, request
+﻿from flask import Blueprint, jsonify, current_app, request
 from werkzeug.utils import secure_filename
 import os
 import cv2
-from backend.app.utils.detector import PlateDetector
-from backend.app.utils.ocr import OCRReader
-from backend.app.database import save_detection, get_recent_detections, delete_detection, update_detection
+from src.utils.detector import PlateDetector
+from src.utils.ocr import OCRReader
+from src.database import save_detection, get_recent_detections, delete_detection, update_detection
 
 api_bp = Blueprint('api', __name__)
 
@@ -202,3 +202,4 @@ def update_detection_image(detection_id):
         if 'filepath' in locals() and os.path.exists(filepath):
             os.remove(filepath)
         return jsonify({'error': str(e)}), 500
+

@@ -1,17 +1,18 @@
-"""Flask application entry point"""
+"""
+Number Plate Detection System - Main Entry Point
+Flask API backend for real-time license plate detection using YOLO and EasyOCR
+"""
+
 import os
-import sys
-
-# Add parent directory to path
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
 from dotenv import load_dotenv
+from src import create_app
+
+# Load environment variables
 load_dotenv()
 
-from backend.app import create_app
-
+# Create Flask application
 app = create_app()
 
 if __name__ == '__main__':
